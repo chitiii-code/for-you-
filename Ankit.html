@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Flow 💖</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #ffb6c1, #ffc0cb);
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+  }
+  button {
+    padding: 14px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 10px;
+    position: relative;
+  }
+  #yes { background-color: #ff2e63; color: white; }
+  #no { background-color: #555; color: white; position: absolute; transition: all 0.1s ease; }
+  .result { font-size: 26px; color: #ff2e63; position: relative; z-index: 10; }
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp 3s linear forwards;
+    pointer-events: none;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-400px) scale(1.5); opacity: 0; }
+  }
+  .sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    animation: sparkleAnim 1s infinite;
+  }
+  @keyframes sparkleAnim {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(2); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div id="content">
+  <h1>Ankit, actually I have some questions, can I ask you? 💌</h1>
+  <button id="yes" onclick="nextQ(1)">YES 😍</button>
+  <button id="no">NO 😒</button>
+</div>
+
+<script>
+let noClickCount = 0;
+
+// Move NO button randomly
+function moveNoRandom(noBtn) {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+// Show next question
+function nextQ(step) {
+  const content = document.getElementById("content");
+
+  if(step === 1){
+    content.innerHTML = `
+      <h1>Do you like me? 💘</h1>
+      <button id="yes" onclick="nextQ(2)">YES 😍</button>
+      <button id="no">NO 😒</button>
+    `;
+    attachNo();
+  } else if(step === 2){
+    content.innerHTML = `
+      <h1>Would you like to be with me? ❤️</h1>
+      <button id="yes" onclick="nextQ(3)">YES 😍</button>
+      <button id="no">NO 😒</button>
+    `;
+    attachNo();
+  } else if(step === 3){
+    content.innerHTML = `
+      <h1>Will you be my Valentine? ❤️</h1>
+      <button id="yes" onclick="nextQ(4)">YES 😍</button>
+      <button id="no">SORRY YAAR 🥲</button>
+    `;
+    attachNoValentine();
+  } else if(step === 4){
+    content.innerHTML = `
+      <div class="result">
+        ❤️🤗<br><br>
+        Aww soo sweet of you Ankit🤗❤️<br>
+        I knew you’d say YES 💖
+      </div>
+    `;
+    createHeartsAndSparkles();
+  }
+}
+
+// NO button for first 2 questions
+function attachNo() {
+  const noBtnNew = document.getElementById("no");
+  noClickCount = 0;
+  noBtnNew.addEventListener("mouseover", () => moveNoRandom(noBtnNew));
+  noBtnNew.addEventListener("click", () => {
+    noClickCount++;
+    if(noClickCount === 1){
+      alert("You cannot escape 😏");
+    } else if(noClickCount === 2){
+      alert("Love really… you don’t want to continue?");
+    } else if(noClickCount === 3){
+      alert("Still testing my patience 😄");
+    } else {
+      alert("Nice try… NO won’t work 😉");
+    }
+    moveNoRandom(noBtnNew);
+  });
+}
+
+// NO button for last Valentine question
+function attachNoValentine() {
+  const noBtnValentine = document.getElementById("no");
+  let valentineNoClick = 0;
+  noBtnValentine.addEventListener("mouseover", () => moveNoRandom(noBtnValentine));
+  noBtnValentine.addEventListener("click", () => {
+    valentineNoClick++;
+    let message = "";
+    switch(valentineNoClick) {
+      case 1: message = "Peh🙃 :( "; break;
+      case 2: message = "Seriously!! 😏"; break;
+      case 3: message = "Haha! Nice try 😂"; break;
+      case 4: message = "You cannot escape 🤷🏻‍♀️"; break;
+      case 5: message = "Still NO 🥺 Whyyy?"; break;
+      case 6: message = "You're testing my patience ufff 😤"; break;
+      default: message = "Nice try… NO won’t work 😉";
+    }
+    alert(message);
+    moveNoRandom(noBtnValentine);
+  });
+}
+
+// First question NO button
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => moveNoRandom(noBtn));
+noBtn.addEventListener("click", () => {
+  noClickCount++;
+  if(noClickCount === 1){
+    alert("You cannot escape 😏");
+  } else if(noClickCount === 2){
+    alert("Love really… you don’t want to continue?");
+  } else if(noClickCount === 3){
+    alert("Still testing my patience 😄");
+  } else {
+    alert("Nice try… NO won’t work 😉");
+  }
+  moveNoRandom(noBtn);
+});
+
+// Hearts and sparkles
+function createHeartsAndSparkles() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }, 300);
+
+  setInterval(() => {
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.style.left = Math.random() * window.innerWidth + "px";
+    sparkle.style.top = Math.random() * window.innerHeight + "px";
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 1000);
+  }, 200);
+}
+</script>
+
+</body>
+</html>
